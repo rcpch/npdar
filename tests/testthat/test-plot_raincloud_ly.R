@@ -145,19 +145,27 @@ test_that("plot_raincloud_ly hover text omits the group name", {
 })
 
 test_that("plot_raincloud_ly density hover follows the curve and shows the kde", {
-  p <- plotly::plotly_build(plot_raincloud_ly(iris, "Species", "Sepal.Length", show_legend = TRUE))
-  d <- p$x$data[[2]]
-
-  expect_equal(d$hoveron, "points")
-  expect_equal(unique(as.vector(d$hovertemplate)), "%{text}<extra></extra>")
-  expect_true(all(grepl("<br>Density: ", d$text, fixed = TRUE)))
-  expect_equal(length(d$text), length(d$x))
-
-  # The density shown is stats::density(), not the rescaled curve width
   kde <- stats::density(iris$Sepal.Length[iris$Species == "setosa"])
-  peak <- which.max(kde$y)
-  expect_equal(as.numeric(sub(".*Density: ", "", d$text[peak + 1])), signif(kde$y[peak], 3))
-  expect_equal(as.numeric(sub("<br>.*", "", d$text[peak + 1])), signif(kde$x[peak], 4))
+
+  for (horizontal in c(FALSE, TRUE)) {
+    x <- if (horizontal) "Sepal.Length" else "Species"
+    y <- if (horizontal) "Species" else "Sepal.Length"
+    p <- plotly::plotly_build(plot_raincloud_ly(iris, x, y, show_legend = TRUE))
+    d <- p$x$data[[2]]
+    text <- as.vector(d$text)
+
+    expect_equal(d$hoveron, "points")
+    expect_equal(unique(as.vector(d$hovertemplate)), "%{text}<extra></extra>")
+    expect_true(all(grepl(", kde: ", text, fixed = TRUE)))
+    expect_equal(length(text), length(d$x))
+    expect_equal(length(text), length(d$y))
+
+    # Hover values are the KDE, not the rescaled curve width.
+    expect_equal(as.numeric(sub(", kde: .*", "", text)),
+                 signif(c(kde$x[1], kde$x, tail(kde$x, 1)), 4))
+    expect_equal(as.numeric(sub(".*, kde: ", "", text)),
+                 signif(c(0, kde$y, 0), 3))
+  }
 })
 
 test_that("plot_raincloud_ly can omit buttons and legend entries", {
