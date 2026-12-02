@@ -140,6 +140,7 @@ plot_raincloud_ly(iris,
                   y = "Species",
                   colors = c("#11A7F2", "#E00087", "#00bdaa"),
                   scatter_layout = "stacked",
+                  # show_box = FALSE, # choose which elements to hide by default
                   show_legend = TRUE) |>
   plotly::layout(yaxis = list(showticklabels = FALSE),
                  legend = list(x = 1, y = -0.2, xanchor = "right",
@@ -170,7 +171,13 @@ plot_corrmat_ly(mtcars,
                 method = "spearman",
                 show_values = FALSE,
                 show_stars = TRUE,
-                colorbar = list(title = "Spearman Corr"))
+                colorbar = list(title = "Spearman Corr")) |>
+  plotly::layout(annotations = list(
+    text = paste0("<i><b>Note:</b>",
+                  "*: p<0.05, **: p<0.01, ***: p<0.001.</i>"),
+    x = 1, y = 1, xref = "paper", yref = "paper",
+    xanchor = "right", yanchor = "top",
+    showarrow = FALSE))
 ```
 
 Hover over a tile to see the correlation, p-value and sample size:
