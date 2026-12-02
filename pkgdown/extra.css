@@ -1,0 +1,4 @@
+/* Bootstrap's .icon rule otherwise floats Plotly's modebar icons. */
+.js-plotly-plot .modebar-btn svg.icon {
+  float: none;
+}
