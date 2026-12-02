@@ -1,5 +1,26 @@
 # Changelog
 
+## npdar 0.7.3
+
+- Reorder `get_ultimate` arguments `warn` and `na.rm`
+  ([\#43](https://github.com/RCPCH/npdar/issues/43)).
+- [`plot_raincloud_ly()`](https://rcpch.github.io/npdar/reference/plot_raincloud_ly.md)
+  density now shows kde hover info
+  ([\#44](https://github.com/RCPCH/npdar/issues/44),
+  [\#47](https://github.com/RCPCH/npdar/issues/47)).
+- Fix overlapping Plotly modebar icons on the pkgdown site
+  ([\#48](https://github.com/RCPCH/npdar/issues/48)).
+- Add the pkgdown site to the “Useful links” in
+  [`?npdar`](https://rcpch.github.io/npdar/reference/npdar-package.md)
+  and update the repository URL in the citation.
+- [`get_frequency()`](https://rcpch.github.io/npdar/reference/get_frequency.md)
+  now orders `category` by levels for factors; other measures stay
+  alphabetical ([\#49](https://github.com/RCPCH/npdar/issues/49)).
+- Regenerate Rd files with roxygen2 7.3.3 (`RoxygenNote: 7.3.3`).
+- Use Rdpack to properly rite references in
+  [`plot_raincloud_ly()`](https://rcpch.github.io/npdar/reference/plot_raincloud_ly.md)
+  and the `bp_*()` ([\#11](https://github.com/RCPCH/npdar/issues/11)).
+
 ## npdar 0.7.2
 
 - [`plot_raincloud_ly()`](https://rcpch.github.io/npdar/reference/plot_raincloud_ly.md)

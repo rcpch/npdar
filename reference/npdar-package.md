@@ -73,6 +73,8 @@ Diabetes Audit (NPDA) data.
 
 Useful links:
 
+- Package website: <https://rcpch.github.io/npdar/>
+
 - Report bugs: <https://github.com/RCPCH/npdar/issues>
 
 - RCPCH GitHub: <https://github.com/RCPCH>

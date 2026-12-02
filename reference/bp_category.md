@@ -103,26 +103,39 @@ or beyond specified `bp_limit`.
 
 ## References
 
-- NHBPEP Fourth Report: [Paediatric BP
-  categories](https://www.nhlbi.nih.gov/files/docs/resources/heart/hbp_ped.pdf)
+National High Blood Pressure Education Program Working Group on High
+Blood Pressure in Children and Adolescents (2004). “The Fourth Report on
+the Diagnosis, Evaluation, and Treatment of High Blood Pressure in
+Children and Adolescents.” *Pediatrics*, **114**(2), 555–576.
+[doi:10.1542/peds.114.2.S2.555](https://doi.org/10.1542/peds.114.2.S2.555)
+. Paediatric BP categories.
 
-- NICE Guidelines: [Adult BP
-  categories](https://cks.nice.org.uk/topics/hypertension/)
+National Institute for Health and Care Excellence (n.d.).
+“Hypertension.” Clinical Knowledge Summaries; adult BP categories,
+<https://cks.nice.org.uk/topics/hypertension/>.
 
-- British Heart Foundation: [Adult BP
-  categories](https://www.bhf.org.uk/informationsupport/risk-factors/high-blood-pressure)
+British Heart Foundation (n.d.). “High blood pressure.” Adult BP
+categories,
+<https://www.bhf.org.uk/informationsupport/risk-factors/high-blood-pressure>.
 
-- NDA Methodology: [Adult BP
-  Range](https://digital.nhs.uk/data-and-information/publications/statistical/national-diabetes-audit/core-report-1-2020-21/methodology)
+NHS Digital (n.d.). “National Diabetes Audit Core Report 1, 2020-21:
+Methodology.” Adult BP range,
+<https://digital.nhs.uk/data-and-information/publications/statistical/national-diabetes-audit/core-report-1-2020-21/methodology>.
 
-- NPDA Methodology: [Paediatric BP
-  Range](https://www.rcpch.ac.uk/work-we-do/clinical-audits/npda/transparency-open-data)
+Royal College of Paediatrics and Child Health (n.d.). “National
+Paediatric Diabetes Audit: Transparency and open data.” Paediatric BP
+range,
+<https://www.rcpch.ac.uk/work-we-do/clinical-audits/npda/transparency-open-data>.
 
-- RCPCH Growth API: [Python library for Paediatric SDS
-  calculation](https://growth.rcpch.ac.uk/)
+Royal College of Paediatrics and Child Health (n.d.). “RCPCH Digital
+Growth Charts API.” Python library for paediatric SDS calculation,
+<https://growth.rcpch.ac.uk/>.
 
-- childsds package: [R package for Paediatric SDS
-  calculation](https://mvogel78.r-universe.dev/childsds)
+Vogel M (n.d.). *childsds: Data and Methods Around Reference Values in
+Pediatrics*.
+[doi:10.32614/CRAN.package.childsds](https://doi.org/10.32614/CRAN.package.childsds)
+. R package for paediatric SDS calculation,
+<https://CRAN.R-project.org/package=childsds>.
 
 ## See also
 

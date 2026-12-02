@@ -10,7 +10,7 @@ and should be considered like any other value.
 ## Usage
 
 ``` r
-get_ultimate(x, find, exclude = NULL, warn = TRUE, na.rm = TRUE)
+get_ultimate(x, find, exclude = NULL, na.rm = TRUE, warn = TRUE)
 ```
 
 ## Arguments
@@ -47,18 +47,18 @@ get_ultimate(x, find, exclude = NULL, warn = TRUE, na.rm = TRUE)
   `na.rm` to control how `NA`s are handled. Default is `NULL` (nothing
   is excluded).
 
+- na.rm:
+
+  Logical. Whether to exclude `NA`s before evaluating. Default is
+  `TRUE`. If `FALSE`, `NA` will be considered as a valid candidate and
+  treated like any other value.
+
 - warn:
 
   Logical. Whether to display warning messages. Warnings are shown when
   multiple modal values exist, showing the remaining modes apart from
   the one designated in `find`, or when `x` contains `NA`s and `na.rm`
   is not specified (they are removed by default). Default is `TRUE`.
-
-- na.rm:
-
-  Logical. Whether to exclude `NA`s before evaluating. Default is
-  `TRUE`. If `FALSE`, `NA` will be considered as a valid candidate and
-  treated like any other value.
 
 ## Value
 
