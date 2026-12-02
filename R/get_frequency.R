@@ -98,6 +98,7 @@ get_frequency <- function(data, measures, groups = "overall", nested = FALSE, co
       unique(as.character(stats::na.omit(x)))
     }
 
+    # If NAs are to be counted, include NA as a category if NA present
     if (isTRUE(count_na) && anyNA(x)) c(lvls, NA_character_) else lvls
   }
 
@@ -106,8 +107,14 @@ get_frequency <- function(data, measures, groups = "overall", nested = FALSE, co
     lapply(measures, function(m) {
       lvls <- .get_measure_levels(data[[m]])
 
+      # Factors keep their level order; other types tie at 1 so crossing() sorts them alphabetically (NA last)
+      # e.g., Factor variable with level Low < Medium < High has lvl_order 1, 2, 3
+      # other variables has lvl_order 1, 1, 1
+      lvl_order <- if (is.factor(data[[m]])) seq_along(lvls) else rep(1L, length(lvls))
+
       data.frame(measure_order = rep(match(m, measures), length(lvls)),  # First column so crossing() sorts by user-specified order
                  measure = rep(m, length(lvls)),
+                 category_order = lvl_order,
                  category = lvls,
                  stringsAsFactors = FALSE)
     })
@@ -134,18 +141,18 @@ get_frequency <- function(data, measures, groups = "overall", nested = FALSE, co
 
     grp_data <- grp_data |>                            # Exclude rows/participants with no group membership
       dplyr::filter(dplyr::if_all(
-        dplyr::all_of(setdiff(group_set, "overall")),
+        tidyselect::all_of(setdiff(group_set, "overall")),
         \(x) !is.na(x)
       ))
 
     group_levels <- grp_data |>
-      dplyr::select(dplyr::all_of(group_set)) |>
+      dplyr::select(tidyselect::all_of(group_set)) |>
       dplyr::distinct()
 
     # Step 2. Count observed categories
     counts <- grp_data |>
       dplyr::mutate(dplyr::across(              # Coerce to character so logical, factor, and character cols are handled uniformly by pivot_longer
-        dplyr::all_of(measures), as.character)
+        tidyselect::all_of(measures), as.character)
       ) |>
       tidyr::pivot_longer(                      # Reshape: one row per respondent × measure
         cols = tidyselect::all_of(measures),
@@ -154,21 +161,21 @@ get_frequency <- function(data, measures, groups = "overall", nested = FALSE, co
       ) |>
       dplyr::filter(isTRUE(count_na) | !is.na(.data$category)) |>  # Unless count_na, exclude NAs from denominator (i.e., treat as skipped)
       dplyr::group_by(dplyr::across(            # Count occurrences of each category within group × measure
-        dplyr::all_of(c(group_set, "measure", "category")))
+        tidyselect::all_of(c(group_set, "measure", "category")))
       ) |>
       dplyr::summarise(numerator = dplyr::n(), .groups = "drop")
 
     # Step 3. Build full scaffold of group × measure × category
     scaffold <- tidyr::crossing(group_levels, measure_levels)
 
-    # Step 4. Join counts onto scaffold and fill absent categorys with 0
+    # Step 4. Join counts onto scaffold and fill absent categories with 0
     results[[paste(group_set, collapse = "__")]] <- scaffold |>
       dplyr::left_join(counts, by = c(group_set, "measure", "category")) |>
-      dplyr::select(-"measure_order") |>
+      dplyr::select(-"measure_order", -"category_order") |>
       dplyr::mutate(
         numerator = ifelse(is.na(.data$numerator), 0, .data$numerator)
       ) |>
-      dplyr::group_by(dplyr::across(dplyr::all_of(c(group_set, "measure")))) |>
+      dplyr::group_by(dplyr::across(tidyselect::all_of(c(group_set, "measure")))) |>
       dplyr::mutate(                            # Compute denominator and percentage within group × measure
         denominator = sum(.data$numerator),
         percent = ifelse(.data$denominator > 0, .data$numerator / .data$denominator, NA_real_)
@@ -179,6 +186,6 @@ get_frequency <- function(data, measures, groups = "overall", nested = FALSE, co
   # Step 5. Combine all groups
   dplyr::bind_rows(results) |>
     dplyr::select(
-      dplyr::all_of(c(groups, "measure", "category", "numerator", "denominator", "percent"))
+      tidyselect::all_of(c(groups, "measure", "category", "numerator", "denominator", "percent"))
     )
 }
