@@ -1,3 +1,13 @@
+# npdar 0.7.3
+
+* Reorder `get_ultimate` arguments `warn` and `na.rm` (#43).
+* `plot_raincloud_ly()` density now shows kde hover info (#44, #47).
+* Fix overlapping Plotly modebar icons on the pkgdown site (#48).
+* Add the pkgdown site to the "Useful links" in `?npdar` and update the repository URL in the citation.
+* `get_frequency()` now orders `category` by levels for factors; other measures stay alphabetical (#49).
+* Regenerate Rd files with roxygen2 7.3.3 (`RoxygenNote: 7.3.3`).
+* Use Rdpack to properly rite references in `plot_raincloud_ly()` and the `bp_*()` (#11).
+
 # npdar 0.7.2
 
 * `plot_raincloud_ly()` gains `scatter_box_gap` (default `box_width / 2 + 0.02`) to set the distance from the group position to the scatter; it is now the same for every `scatter_layout` (#41).

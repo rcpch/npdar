@@ -73,9 +73,11 @@
 #' @seealso
 #' Useful links:
 #' \itemize{
+#'   \item Package website: \url{https://rcpch.github.io/npdar/}
 #'   \item Report bugs: \url{https://github.com/RCPCH/npdar/issues}
 #'   \item RCPCH GitHub: \url{https://github.com/RCPCH}
 #' }
 #'
+#' @importFrom Rdpack reprompt
 #' @keywords internal
 "_PACKAGE"

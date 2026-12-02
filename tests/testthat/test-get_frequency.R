@@ -163,7 +163,7 @@ test_that("count_na = TRUE places the NA category last within each measure", {
 })
 
 
-##### Test user-specified order #####
+##### Test measure order #####
 test_that("measures are ordered as specified by the user", {
   measures_rev <- c("q4_catq", "q1_catq")
   result <- get_frequency(data = df, measures = measures_rev, groups = "country")
@@ -175,6 +175,25 @@ test_that("measures are ordered as specified by the user", {
   for (ctry in unique(result$country)) {
     expect_equal(unique(result$measure[result$country == ctry]), measures_rev)
   }
+})
+
+
+##### Test factor level order #####
+test_that("factor categories follow factor levels; character categories are alphabetical", {
+  df_fct <- data.frame(
+    f = factor(c("Low", "High", "Medium", NA, "Low"),
+               levels = c("Low", "Medium", "High", "Unused")),
+    ch = c("b", "c", "a", "a", NA)
+  )
+
+  result <- get_frequency(df_fct, measures = c("f", "ch"))
+  expect_equal(result$category[result$measure == "f"],
+               c("Low", "Medium", "High", "Unused"))
+  expect_equal(result$category[result$measure == "ch"], c("a", "b", "c"))
+
+  result_na <- get_frequency(df_fct, measures = "f", count_na = TRUE)
+  expect_equal(result_na$category,
+               c("Low", "Medium", "High", "Unused", NA))
 })
 
 

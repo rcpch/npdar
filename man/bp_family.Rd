@@ -82,24 +82,28 @@ internally. Two approaches I recommended for obtaining height z-scores are:
 }
 
 \references{
-\itemize{
-  \item NHBPEP Fourth Report: \href{https://www.nhlbi.nih.gov/files/docs/resources/heart/hbp_ped.pdf}{Paediatric BP categories}
-  \item NICE Guidelines: \href{https://cks.nice.org.uk/topics/hypertension/}{Adult BP categories}
-  \item British Heart Foundation: \href{https://www.bhf.org.uk/informationsupport/risk-factors/high-blood-pressure}{Adult BP categories}
-  \item NDA Methodology: \href{https://digital.nhs.uk/data-and-information/publications/statistical/national-diabetes-audit/core-report-1-2020-21/methodology}{Adult BP Range}
-  \item NPDA Methodology: \href{https://www.rcpch.ac.uk/work-we-do/clinical-audits/npda/transparency-open-data}{Paediatric BP Range}
-  \item RCPCH Growth API: \href{https://growth.rcpch.ac.uk/}{Python library for Paediatric SDS calculation}
-  \item childsds package: \href{https://mvogel78.r-universe.dev/childsds}{R package for Paediatric SDS calculation}
-}
+\insertRef{fourthReport_nhbpep_2004}{npdar}
+
+\insertRef{bp_nice_nd}{npdar}
+
+\insertRef{bp_bhf_nd}{npdar}
+
+\insertRef{methodology_nda_nd}{npdar}
+
+\insertRef{methodology_npda_nd}{npdar}
+
+\insertRef{growth_rcpch_nd}{npdar}
+
+\insertRef{childsds_vogel_nd}{npdar}
 }
 \seealso{
-Other BP functions:
-\code{\link[=.bp_message]{.bp_message()}},
-\code{\link[=.bp_resolve_limit]{.bp_resolve_limit()}},
-\code{\link[=.bp_validate_demo_input]{.bp_validate_demo_input()}},
-\code{\link[=bp_assess]{bp_assess()}},
-\code{\link[=bp_category]{bp_category()}},
-\code{\link[=bp_expected]{bp_expected()}},
-\code{\link[=bp_relative]{bp_relative()}}
+Other BP functions: 
+\code{\link{.bp_message}()},
+\code{\link{.bp_resolve_limit}()},
+\code{\link{.bp_validate_demo_input}()},
+\code{\link{bp_assess}()},
+\code{\link{bp_category}()},
+\code{\link{bp_expected}()},
+\code{\link{bp_relative}()}
 }
 \concept{BP functions}
